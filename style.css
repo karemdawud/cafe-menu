@@ -1,0 +1,309 @@
+/* ============================================================
+   1. THE COLOURS
+   Change these to change the whole page.
+   ============================================================ */
+:root {
+  --background: #f6f7f4;
+  --surface: #ffffff;
+  --ink: #16211c;          /* near black with a green cast */
+  --muted: #5d6b63;
+  --line: #e2e7e1;
+  --accent: #1f6f4a;       /* deep green */
+}
+
+/* ============================================================
+   2. THE BASICS
+   ============================================================ */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--background);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  /* Room for the sticky chips so a jump does not hide the heading. */
+  scroll-padding-top: 64px;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* The thin bar at the top that says this is a demo. */
+.demo-bar {
+  margin: 0;
+  padding: 8px 16px;
+  background-color: var(--ink);
+  color: #eef3ef;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+/* ============================================================
+   3. THE HEADER
+   ============================================================ */
+.site-header {
+  background-color: var(--background);
+  padding: 22px 20px 14px;
+}
+
+.header-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.shop-name {
+  margin: 0;
+  font-size: 1.3rem;
+  letter-spacing: -0.01em;
+}
+
+.shop-line {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* ============================================================
+   4. THE CATEGORY CHIPS
+   Sticky, so they stay reachable while you read the menu.
+   ============================================================ */
+.chips {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+  padding: 10px 20px;
+  overflow-x: auto;                 /* scrolls sideways on a narrow phone */
+  background-color: rgba(246, 247, 244, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.chip {
+  flex-shrink: 0;
+  padding: 8px 15px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.chip:hover {
+  color: var(--accent);
+  border-color: #c7d6cc;
+}
+
+/* script.js adds this class to the chip you last tapped. */
+.chip.is-active {
+  color: #ffffff;
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ============================================================
+   5. THE MENU
+   ============================================================ */
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.menu-section {
+  padding: 30px 0 10px;
+}
+
+.menu-section h2 {
+  margin: 0 0 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.item {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.item-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.item h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+/* The dotted line that joins the dish to its price. */
+.dots {
+  flex: 1;
+  border-bottom: 1px dotted #c3ccc5;
+  transform: translateY(-4px);
+}
+
+.item-price {
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.item p {
+  margin: 4px 0 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+  max-width: 46ch;
+}
+
+/* ============================================================
+   6. THE ORDER BOX
+   ============================================================ */
+.order-box {
+  margin: 26px 0 8px;
+  padding: 22px;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.order-box h2 {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+}
+
+.order-box p {
+  margin: 0 0 16px;
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+
+.order-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.button {
+  display: inline-block;
+  padding: 11px 22px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+  background-color: transparent;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.button:hover {
+  border-color: #c7d6cc;
+  background-color: #f1f5f2;
+}
+
+.button-main {
+  color: #ffffff;
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.button-main:hover {
+  background-color: #17593b;
+  border-color: #17593b;
+}
+
+/* ============================================================
+   7. THE FOOTER AND THE BACK TO TOP BUTTON
+   ============================================================ */
+.site-footer {
+  padding: 26px 20px 44px;
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+}
+
+.site-footer p {
+  max-width: 640px;
+  margin: 0 auto;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.to-top {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  padding: 10px 16px;
+  font-size: 0.85rem;
+  font-family: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--ink);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+/* script.js adds this class once you have scrolled down. */
+.to-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ============================================================
+   8. BIGGER SCREENS
+   Phone first. On a laptop the menu simply gets more air.
+   ============================================================ */
+@media (min-width: 700px) {
+  .site-header {
+    padding: 32px 24px 18px;
+  }
+
+  .menu-section {
+    padding: 38px 0 12px;
+  }
+
+  .chips {
+    padding: 12px 24px;
+    justify-content: center;
+  }
+}
