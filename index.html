@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo Café | Practice menu page</title>
+  <meta name="description" content="A practice mobile first menu page for a small cafe. Sample content only.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       DEMO NOTICE
+       A practice sample. The cafe, the dishes and the prices are
+       all placeholders.
+       ============================================================ -->
+  <p class="demo-bar">Demo project: a sample mobile menu for a small cafe. The name, dishes and prices are placeholders, not a real business.</p>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="mark" aria-hidden="true">DC</span>
+      <div>
+        <h1 class="shop-name">Demo Café</h1>
+        <p class="shop-line">Breakfast and coffee, all day</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       THE CATEGORY CHIPS
+       Each one jumps to the section with the matching id.
+       ============================================================ -->
+  <nav class="chips" aria-label="Menu categories">
+    <a class="chip" href="#breakfast">Breakfast</a>
+    <a class="chip" href="#sandwiches">Sandwiches</a>
+    <a class="chip" href="#drinks">Drinks</a>
+  </nav>
+
+  <main>
+
+    <!-- ============================================================
+         BREAKFAST
+         ============================================================ -->
+    <section class="menu-section" id="breakfast">
+      <h2>Breakfast</h2>
+
+      <article class="item">
+        <div class="item-head">
+          <h3>Shakshuka</h3>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="item-price">00 EGP</span>
+        </div>
+        <p>Two eggs baked in tomato and pepper sauce, with bread on the side.</p>
+      </article>
+
+      <article class="item">
+        <div class="item-head">
+          <h3>Ful with tahini</h3>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="item-price">00 EGP</span>
+        </div>
+        <p>Slow cooked fava beans, tahini, lemon and a little cumin.</p>
+      </article>
+
+      <article class="item">
+        <div class="item-head">
+          <h3>Cheese omelette</h3>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="item-price">00 EGP</span>
+        </div>
+        <p>Three eggs, white cheese, and a choice of plain or with herbs.</p>
+      </article>
+    </section>
+
+    <!-- ============================================================
+         SANDWICHES
+         ============================================================ -->
+    <section class="menu-section" id="sandwiches">
+      <h2>Sandwiches</h2>
+
+      <article class="item">
+        <div class="item-head">
+          <h3>Grilled chicken</h3>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="item-price">00 EGP</span>
+        </div>
+        <p>Marinated chicken, lettuce, tomato and garlic sauce in a soft roll.</p>
+      </article>
+
+      <article class="item">
+        <div class="item-head">
+          <h3>Halloumi and honey</h3>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="item-price">00 EGP</span>
+        </div>
+        <p>Grilled halloumi, a little honey and thyme, in toasted bread.</p>
+      </article>
+
+      <article class="item">
+        <div class="item-head">
+          <h3>Tuna melt</h3>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="item-price">00 EGP</span>
+        </div>
+        <p>Tuna, sweetcorn, mayonnaise and melted cheese, pressed hot.</p>
+      </article>
+    </section>
+
+    <!-- ============================================================
+         DRINKS
+         ============================================================ -->
+    <section class="menu-section" id="drinks">
+      <h2>Drinks</h2>
+
+      <article class="item">
+        <div class="item-head">
+          <h3>Turkish coffee</h3>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="item-price">00 EGP</span>
+        </div>
+        <p>Ground fine and cooked on the stove, sweet or without sugar.</p>
+      </article>
+
+      <article class="item">
+        <div class="item-head">
+          <h3>Mint lemonade</h3>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="item-price">00 EGP</span>
+        </div>
+        <p>Fresh lemon, mint leaves and ice, blended and served cold.</p>
+      </article>
+
+      <article class="item">
+        <div class="item-head">
+          <h3>Tea with milk</h3>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="item-price">00 EGP</span>
+        </div>
+        <p>Strong black tea, brewed to order, with hot milk on the side.</p>
+      </article>
+    </section>
+
+    <!-- ============================================================
+         THE ORDER BOX
+         ============================================================ -->
+    <section class="order-box">
+      <h2>Want to order?</h2>
+      <p>Send us the items and we will have them ready.</p>
+      <div class="order-buttons">
+        <!-- Replace the number with the real one, country code first. -->
+        <a class="button button-main" href="https://wa.me/201000000000?text=Hello%2C%20I%20would%20like%20to%20order">WhatsApp</a>
+        <a class="button" href="tel:+201000000000">Call</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Practice project, built with plain HTML, CSS and JavaScript. <a href="https://karemdawud.github.io/">Back to my page</a></p>
+  </footer>
+
+  <!-- Shows after you scroll down a little. script.js handles it. -->
+  <button id="to-top" class="to-top" type="button" aria-label="Back to top">Top</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
