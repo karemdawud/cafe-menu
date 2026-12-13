@@ -1,167 +1,233 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Demo Café | Practice menu page</title>
-  <meta name="description" content="A practice mobile first menu page for a small cafe. Sample content only.">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nadwa | Coffee and breakfast, Zamalek, Cairo</title>
+<meta name="description" content="A small cafe in Zamalek, Cairo. Turkish coffee, espresso, shakshuka and sandwiches, served from eight in the morning until eleven at night.">
+<meta name="theme-color" content="#f7f5f0">
+<meta property="og:title" content="Nadwa | Coffee and breakfast in Zamalek">
+<meta property="og:description" content="Coffee, eggs and a table to sit at. Open daily in Zamalek, Cairo.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f4d3f'/%3E%3Ctext x='32' y='44' font-family='system-ui,sans-serif' font-size='30' font-weight='700' fill='%23fff' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- ============================================================
-       DEMO NOTICE
-       A practice sample. The cafe, the dishes and the prices are
-       all placeholders.
-       ============================================================ -->
-  <p class="demo-bar">Demo project: a sample mobile menu for a small cafe. The name, dishes and prices are placeholders, not a real business.</p>
+<p class="sample-bar">
+  Sample project. Nadwa is a fictional cafe built as a portfolio piece: the
+  address and phone number are invented, the prices are typical Cairo prices.
+</p>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <span class="mark" aria-hidden="true">DC</span>
-      <div>
-        <h1 class="shop-name">Demo Café</h1>
-        <p class="shop-line">Breakfast and coffee, all day</p>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">N</span>
+      <span class="brand-text">
+        <span class="brand-name">Nadwa</span>
+        <span class="brand-sub">قهوة وفطار &middot; Zamalek</span>
+      </span>
+    </a>
+
+    <button id="menu-button" class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
+      Menu
+    </button>
+
+    <nav id="site-nav" class="nav" aria-label="Main">
+      <ul>
+        <li><a href="#menu">Food</a></li>
+        <li><a href="#coffee">Coffee</a></li>
+        <li><a href="#find-us">Find us</a></li>
+      </ul>
+      <a class="button button-small" href="https://wa.me/201000000001?text=Hello%20Nadwa%2C%20I%20would%20like%20to%20book%20a%20table">Book a table</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">Zamalek, Cairo</p>
+      <h1>Coffee, eggs, and a table to sit at.</h1>
+      <p class="hero-text">
+        A small cafe on Brazil Street. Turkish coffee and espresso from eight in
+        the morning, breakfast until three, sandwiches after that. Twelve tables,
+        a long counter, and nobody rushing you out.
+      </p>
+      <p class="hero-actions">
+        <a class="button" href="https://wa.me/201000000001?text=Hello%20Nadwa%2C%20I%20would%20like%20to%20book%20a%20table">Book a table</a>
+        <a class="button button-quiet" href="#menu">See the menu</a>
+      </p>
+      <ul class="facts">
+        <li><strong>Open</strong> every day, 8:00 to 23:00</li>
+        <li><strong>Breakfast</strong> served until 15:00</li>
+        <li><strong>Seats</strong> twelve inside, four on the street</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="menu">
+    <div class="wrap">
+      <h2>The menu</h2>
+      <p class="section-lead">Everything on one page. Prices in Egyptian pounds.</p>
+
+      <div class="chips" role="group" aria-label="Filter the menu">
+        <button class="chip is-active" type="button" data-filter="all">All</button>
+        <button class="chip" type="button" data-filter="breakfast">Breakfast</button>
+        <button class="chip" type="button" data-filter="sandwiches">Sandwiches</button>
+        <button class="chip" type="button" data-filter="coffee">Coffee</button>
+        <button class="chip" type="button" data-filter="cold">Cold drinks</button>
+        <button class="chip" type="button" data-filter="sweets">Sweets</button>
+      </div>
+
+      <div class="menu">
+
+        <section class="menu-group" data-category="breakfast">
+          <h3>Breakfast</h3>
+          <ul class="items">
+            <li><span class="item-name">Shakshuka</span><span class="price">185 EGP</span>
+              <span class="item-note">Two eggs baked in tomato and pepper sauce, with baladi bread.</span></li>
+            <li><span class="item-name">Ful medames</span><span class="price">130 EGP</span>
+              <span class="item-note">Slow cooked fava beans, tahini, olive oil, cumin, lemon.</span></li>
+            <li><span class="item-name">Cheese omelette</span><span class="price">150 EGP</span>
+              <span class="item-note">Three eggs, white cheese, baladi bread and a small salad.</span></li>
+            <li><span class="item-name">Eggs with basterma</span><span class="price">175 EGP</span>
+              <span class="item-note">Fried eggs over cured beef, with bread to mop it up.</span></li>
+            <li><span class="item-name">Halloumi and honey on sourdough</span><span class="price">195 EGP</span>
+              <span class="item-note">Grilled halloumi, a little honey, thyme, toasted sourdough.</span></li>
+          </ul>
+        </section>
+
+        <section class="menu-group" data-category="sandwiches">
+          <h3>Sandwiches</h3>
+          <ul class="items">
+            <li><span class="item-name">Grilled chicken ciabatta</span><span class="price">220 EGP</span>
+              <span class="item-note">Marinated chicken, lettuce, tomato, garlic sauce, with fries.</span></li>
+            <li><span class="item-name">Tuna and pickles</span><span class="price">200 EGP</span>
+              <span class="item-note">Tuna, sweetcorn, mayonnaise, pickled cucumber, brown bread.</span></li>
+            <li><span class="item-name">Halloumi, tomato and za'atar</span><span class="price">185 EGP</span>
+              <span class="item-note">Toasted, on soft bread, with mint in the salad.</span></li>
+            <li><span class="item-name">Club sandwich</span><span class="price">265 EGP</span>
+              <span class="item-note">Chicken, egg, cheese, tomato, and a lot of fries on the side.</span></li>
+          </ul>
+        </section>
+
+        <section class="menu-group" data-category="coffee">
+          <h3>Coffee and tea</h3>
+          <ul class="items">
+            <li><span class="item-name">Turkish coffee, single</span><span class="price">60 EGP</span>
+              <span class="item-note">Ground fine, cooked on the stove, sweet or plain.</span></li>
+            <li><span class="item-name">Turkish coffee, double</span><span class="price">75 EGP</span>
+              <span class="item-note"></span></li>
+            <li><span class="item-name">Espresso</span><span class="price">70 EGP</span>
+              <span class="item-note">A local blend, roasted every two weeks.</span></li>
+            <li><span class="item-name">Cappuccino</span><span class="price">95 EGP</span>
+              <span class="item-note"></span></li>
+            <li><span class="item-name">Flat white</span><span class="price">100 EGP</span>
+              <span class="item-note"></span></li>
+            <li><span class="item-name">Latte</span><span class="price">100 EGP</span>
+              <span class="item-note"></span></li>
+            <li><span class="item-name">Tea with milk</span><span class="price">45 EGP</span>
+              <span class="item-note">Strong black tea, milk on the side.</span></li>
+            <li><span class="item-name">Fresh mint tea</span><span class="price">40 EGP</span>
+              <span class="item-note"></span></li>
+          </ul>
+        </section>
+
+        <section class="menu-group" data-category="cold">
+          <h3>Cold drinks</h3>
+          <ul class="items">
+            <li><span class="item-name">Iced Spanish latte</span><span class="price">150 EGP</span>
+              <span class="item-note">Espresso, milk and condensed milk over ice.</span></li>
+            <li><span class="item-name">Cold brew</span><span class="price">130 EGP</span>
+              <span class="item-note">Steeped for eighteen hours, served over ice.</span></li>
+            <li><span class="item-name">Mint lemonade</span><span class="price">85 EGP</span>
+              <span class="item-note">Fresh lemon, mint, blended with ice.</span></li>
+            <li><span class="item-name">Karkade</span><span class="price">50 EGP</span>
+              <span class="item-note">Hibiscus, cold or hot, sweetened to taste.</span></li>
+            <li><span class="item-name">Orange juice</span><span class="price">90 EGP</span>
+              <span class="item-note">Pressed when you order it.</span></li>
+          </ul>
+        </section>
+
+        <section class="menu-group" data-category="sweets">
+          <h3>Sweets</h3>
+          <ul class="items">
+            <li><span class="item-name">Basbousa with cream</span><span class="price">65 EGP</span>
+              <span class="item-note">Semolina, syrup and a thick layer of eshta.</span></li>
+            <li><span class="item-name">Om Ali</span><span class="price">95 EGP</span>
+              <span class="item-note">Baked with milk, nuts and a little cinnamon.</span></li>
+            <li><span class="item-name">Cheesecake, slice</span><span class="price">110 EGP</span>
+              <span class="item-note">Baked plain, with a spoon of berry jam.</span></li>
+            <li><span class="item-name">Butter croissant</span><span class="price">80 EGP</span>
+              <span class="item-note">From a bakery two streets away, warm at eight.</span></li>
+          </ul>
+        </section>
+
       </div>
     </div>
-  </header>
+  </section>
 
-  <!-- ============================================================
-       THE CATEGORY CHIPS
-       Each one jumps to the section with the matching id.
-       ============================================================ -->
-  <nav class="chips" aria-label="Menu categories">
-    <a class="chip" href="#breakfast">Breakfast</a>
-    <a class="chip" href="#sandwiches">Sandwiches</a>
-    <a class="chip" href="#drinks">Drinks</a>
-  </nav>
-
-  <main>
-
-    <!-- ============================================================
-         BREAKFAST
-         ============================================================ -->
-    <section class="menu-section" id="breakfast">
-      <h2>Breakfast</h2>
-
-      <article class="item">
-        <div class="item-head">
-          <h3>Shakshuka</h3>
-          <span class="dots" aria-hidden="true"></span>
-          <span class="item-price">00 EGP</span>
+  <section class="section section-tint" id="coffee">
+    <div class="wrap">
+      <h2>How we make the coffee</h2>
+      <p class="section-lead">Short version: we buy small, roast often, and weigh the dose.</p>
+      <div class="notes">
+        <div>
+          <h3>The beans</h3>
+          <p>A house blend of Brazilian and Ethiopian beans, roasted every two weeks and rested for five days before we use it.</p>
         </div>
-        <p>Two eggs baked in tomato and pepper sauce, with bread on the side.</p>
-      </article>
-
-      <article class="item">
-        <div class="item-head">
-          <h3>Ful with tahini</h3>
-          <span class="dots" aria-hidden="true"></span>
-          <span class="item-price">00 EGP</span>
+        <div>
+          <h3>The grinder</h3>
+          <p>One grinder for espresso, one for Turkish coffee, ground fresh for every cup. Nothing sits in the hopper overnight.</p>
         </div>
-        <p>Slow cooked fava beans, tahini, lemon and a little cumin.</p>
-      </article>
-
-      <article class="item">
-        <div class="item-head">
-          <h3>Cheese omelette</h3>
-          <span class="dots" aria-hidden="true"></span>
-          <span class="item-price">00 EGP</span>
+        <div>
+          <h3>The Turkish coffee</h3>
+          <p>Ground to powder, cooked on the stove in a small pot, and brought to you with a glass of water and no apologies for the foam.</p>
         </div>
-        <p>Three eggs, white cheese, and a choice of plain or with herbs.</p>
-      </article>
-    </section>
-
-    <!-- ============================================================
-         SANDWICHES
-         ============================================================ -->
-    <section class="menu-section" id="sandwiches">
-      <h2>Sandwiches</h2>
-
-      <article class="item">
-        <div class="item-head">
-          <h3>Grilled chicken</h3>
-          <span class="dots" aria-hidden="true"></span>
-          <span class="item-price">00 EGP</span>
-        </div>
-        <p>Marinated chicken, lettuce, tomato and garlic sauce in a soft roll.</p>
-      </article>
-
-      <article class="item">
-        <div class="item-head">
-          <h3>Halloumi and honey</h3>
-          <span class="dots" aria-hidden="true"></span>
-          <span class="item-price">00 EGP</span>
-        </div>
-        <p>Grilled halloumi, a little honey and thyme, in toasted bread.</p>
-      </article>
-
-      <article class="item">
-        <div class="item-head">
-          <h3>Tuna melt</h3>
-          <span class="dots" aria-hidden="true"></span>
-          <span class="item-price">00 EGP</span>
-        </div>
-        <p>Tuna, sweetcorn, mayonnaise and melted cheese, pressed hot.</p>
-      </article>
-    </section>
-
-    <!-- ============================================================
-         DRINKS
-         ============================================================ -->
-    <section class="menu-section" id="drinks">
-      <h2>Drinks</h2>
-
-      <article class="item">
-        <div class="item-head">
-          <h3>Turkish coffee</h3>
-          <span class="dots" aria-hidden="true"></span>
-          <span class="item-price">00 EGP</span>
-        </div>
-        <p>Ground fine and cooked on the stove, sweet or without sugar.</p>
-      </article>
-
-      <article class="item">
-        <div class="item-head">
-          <h3>Mint lemonade</h3>
-          <span class="dots" aria-hidden="true"></span>
-          <span class="item-price">00 EGP</span>
-        </div>
-        <p>Fresh lemon, mint leaves and ice, blended and served cold.</p>
-      </article>
-
-      <article class="item">
-        <div class="item-head">
-          <h3>Tea with milk</h3>
-          <span class="dots" aria-hidden="true"></span>
-          <span class="item-price">00 EGP</span>
-        </div>
-        <p>Strong black tea, brewed to order, with hot milk on the side.</p>
-      </article>
-    </section>
-
-    <!-- ============================================================
-         THE ORDER BOX
-         ============================================================ -->
-    <section class="order-box">
-      <h2>Want to order?</h2>
-      <p>Send us the items and we will have them ready.</p>
-      <div class="order-buttons">
-        <!-- Replace the number with the real one, country code first. -->
-        <a class="button button-main" href="https://wa.me/201000000000?text=Hello%2C%20I%20would%20like%20to%20order">WhatsApp</a>
-        <a class="button" href="tel:+201000000000">Call</a>
       </div>
-    </section>
+    </div>
+  </section>
 
-  </main>
+  <section class="section" id="find-us">
+    <div class="wrap">
+      <h2>Find us</h2>
+      <div class="contact-grid">
+        <div>
+          <h3>Address</h3>
+          <p>14 Brazil Street, Zamalek<br>Cairo, Egypt</p>
+          <p class="muted">First floor, green door, opposite the old cinema.</p>
+        </div>
+        <div>
+          <h3>Opening hours</h3>
+          <table class="hours">
+            <tr><th>Every day</th><td>8:00 - 23:00</td></tr>
+            <tr><th>Breakfast</th><td>until 15:00</td></tr>
+            <tr><th>Kitchen</th><td>closes at 22:00</td></tr>
+          </table>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <p>
+            <a href="https://wa.me/201000000001?text=Hello%20Nadwa%2C%20I%20would%20like%20to%20book%20a%20table">WhatsApp</a><br>
+            <a href="tel:+201000000001">0100 000 0001</a>
+          </p>
+          <p class="muted">Tables of six or more, please message a day ahead.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <footer class="site-footer">
-    <p>Practice project, built with plain HTML, CSS and JavaScript. <a href="https://karemdawud.github.io/">Back to my page</a></p>
-  </footer>
+</main>
 
-  <!-- Shows after you scroll down a little. script.js handles it. -->
-  <button id="to-top" class="to-top" type="button" aria-label="Back to top">Top</button>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Nadwa, Zamalek, Cairo. Sample project, built with plain HTML, CSS and JavaScript.</p>
+    <p><a href="https://karemdawud.github.io/">Back to Karem's page</a></p>
+  </div>
+</footer>
 
-  <script src="script.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
