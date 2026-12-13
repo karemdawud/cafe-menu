@@ -1,48 +1,82 @@
-# Demo Café menu (practice page)
+# Nadwa: cafe menu page
 
-A one-page menu for a small cafe, built with plain HTML, CSS and JavaScript and
-written for a phone first. This is a **practice project**: the cafe, the dishes
-and the prices are all placeholders. No real business is represented.
+A menu page for a small cafe: the full menu with filter chips, a note on how the
+coffee is made, the address and a booking button. Plain HTML, CSS and a little
+JavaScript. No frameworks, no build step.
 
-Live page: https://karemdawud.github.io/cafe-menu/
+**This is a sample project.** Nadwa is a fictional cafe, built as a portfolio
+piece. The address and phone number are invented. The prices are typical Cairo
+prices for 2026.
 
-## How to run it
-
-Nothing to install and nothing to build.
-
-- Open the live page above, or
-- keep the three files in one folder and double-click `index.html`.
-
-## What is on the page
-
-1. A thin bar at the top saying it is a demo.
-2. A small header with the name and one line about the place.
-3. Category chips that stay at the top while you scroll and jump to a section.
-4. Three menu sections, each with dishes, a short description and a price.
-5. An order box with WhatsApp and Call buttons.
-6. A "Top" button that appears once you scroll down.
+The live page: https://karemdawud.github.io/cafe-menu/
 
 ## The files
 
-| File | What it does |
+| File | What it is |
 | --- | --- |
-| `index.html` | The dishes, the prices and the structure. |
-| `style.css` | Colours, spacing, the chips and the phone layout. |
-| `script.js` | Highlights the chip you tapped and shows the Top button. |
+| `index.html` | The words: header, hero, the menu, the coffee note, find us, footer. |
+| `style.css` | How it looks: colours, type, the two menu columns, the phone layout. |
+| `script.js` | Two jobs: the phone menu, and the filter chips. |
+| `README.md` | This file. |
 
-## Turning it into a real page for a real business
+## What is on the page
 
-1. **Name.** Change "Demo Café" in the header and in `<title>`.
-2. **Dishes.** Each dish is one `<article class="item">` block with a name, a
-   description and a price. Copy a block to add a dish, delete a block to remove
-   one.
-3. **Prices.** They are written as `00 EGP` on purpose. Replace them.
-4. **Categories.** Each section is one `<section class="menu-section" id="...">`,
-   and each chip links to that id with `href="#..."`. If you add a section, add a
-   chip with the same name after the `#`.
-5. **Phone numbers.** Both buttons use `201000000000`. Replace it with the real
-   number, country code first and no plus sign in the WhatsApp link.
-6. **Colours.** In `style.css`, the `:root` block at the top holds every colour.
-   `--accent` is the green.
-7. **Remove the demo bar.** Delete the `<p class="demo-bar">` line once the page
-   is for a real business.
+1. **Sample notice.** The black line at the top, so nobody mistakes it for a real cafe.
+2. **Header.** The name, the Arabic line under it, three links and a Book a table button.
+3. **Hero.** One line about the place, a short paragraph, two buttons and a row of facts.
+4. **The menu.** Five groups with a row of chips above them: All, Breakfast,
+   Sandwiches, Coffee, Cold drinks, Sweets. The chips hide and show the groups.
+5. **How we make the coffee.** Three short notes.
+6. **Find us.** Address, hours table, WhatsApp and phone.
+7. **Footer.** The sample note and a link back to the portfolio.
+
+## How to change the menu
+
+Each group is one `<section class="menu-group">` with a `data-category` that the
+chips use. Inside it, each dish is one `<li>`:
+
+```html
+<li>
+  <span class="item-name">Shakshuka</span>
+  <span class="price">185 EGP</span>
+  <span class="item-note">Two eggs baked in tomato and pepper sauce, with baladi bread.</span>
+</li>
+```
+
+To add a whole new group (say, juices), copy a `<section class="menu-group">`
+block, give it a new `data-category`, and add a matching chip:
+
+```html
+<button class="chip" type="button" data-filter="juices">Juices</button>
+```
+
+The two names must match exactly.
+
+## How to change the hours and the address
+
+- The hours are in the table inside `<section id="find-us">`, and again in the
+  hero facts at the top.
+- The address is the first block in that section.
+- The booking links all point at `https://wa.me/201000000001`. Replace that
+  number with a real one, in international form with no plus sign and no spaces.
+
+## How to change the colours
+
+The first block of `style.css` holds every colour:
+
+```css
+:root {
+  --bg: #f7f5f0;      /* the page behind everything */
+  --surface: #ffffff; /* cards and the header */
+  --tint: #eef0e8;    /* the tinted band */
+  --ink: #1b2420;     /* the main writing */
+  --muted: #616b63;   /* smaller, greyer writing */
+  --line: #dcdcd2;    /* thin borders */
+  --accent: #1f4d3f;  /* links, buttons, prices, chips */
+}
+```
+
+## How the live page updates
+
+GitHub Pages builds this site from the repository. Commit a change and the live
+page updates by itself in about a minute.
