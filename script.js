@@ -1,41 +1,38 @@
 /* ============================================================
    Two small jobs:
-
-   1. Mark the category chip you tapped, so you can see where
-      you are.
-   2. Show a "Top" button once you have scrolled down, so you
-      can jump back to the categories.
+   1. Open and close the menu on a phone.
+   2. Filter the menu with the chips above it.
    ============================================================ */
 
-const chips = document.querySelectorAll(".chip");
-const toTop = document.querySelector("#to-top");
+const menuButton = document.querySelector("#menu-button");
+const nav = document.querySelector("#site-nav");
 
-/* ------------------------------------------------------------
-   1. Chips.
-   When a chip is tapped, remove the highlight from all of them
-   and add it to the one that was tapped.
-   ------------------------------------------------------------ */
-chips.forEach(function (chip) {
-  chip.addEventListener("click", function () {
-    chips.forEach(function (other) {
-      other.classList.remove("is-active");
-    });
-    chip.classList.add("is-active");
-  });
+menuButton.addEventListener("click", function () {
+  const isOpen = nav.classList.toggle("is-open");
+  menuButton.setAttribute("aria-expanded", isOpen ? "true" : "false");
 });
 
-/* ------------------------------------------------------------
-   2. The Top button.
-   window.scrollY is how far down the page you are.
-   ------------------------------------------------------------ */
-window.addEventListener("scroll", function () {
-  if (window.scrollY > 400) {
-    toTop.classList.add("is-visible");
-  } else {
-    toTop.classList.remove("is-visible");
+nav.addEventListener("click", function (event) {
+  if (event.target.tagName === "A") {
+    nav.classList.remove("is-open");
+    menuButton.setAttribute("aria-expanded", "false");
   }
 });
 
-toTop.addEventListener("click", function () {
-  window.scrollTo({ top: 0, behavior: "smooth" });
+const chips = document.querySelectorAll(".chip");
+const groups = document.querySelectorAll(".menu-group");
+
+chips.forEach(function (chip) {
+  chip.addEventListener("click", function () {
+    const filter = chip.dataset.filter;
+
+    chips.forEach(function (other) {
+      other.classList.toggle("is-active", other === chip);
+    });
+
+    groups.forEach(function (group) {
+      const show = filter === "all" || group.dataset.category === filter;
+      group.classList.toggle("is-hidden", !show);
+    });
+  });
 });
