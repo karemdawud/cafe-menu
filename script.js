@@ -36,3 +36,29 @@ chips.forEach(function (chip) {
     });
   });
 });
+
+
+/* ---- Demo buttons ------------------------------------------
+   The order and booking buttons are samples. They never dial,
+   message or open WhatsApp. Clicking one explains that instead.
+   ------------------------------------------------------------ */
+
+const demoToast = document.createElement("p");
+demoToast.className = "demo-toast";
+demoToast.setAttribute("role", "status");
+document.body.appendChild(demoToast);
+
+let demoTimer;
+
+document.querySelectorAll("[data-demo]").forEach(function (link) {
+  link.addEventListener("click", function (event) {
+    event.preventDefault();
+    demoToast.textContent =
+      "Sample page. In a real shop this button would open WhatsApp. Nothing is sent from here.";
+    demoToast.classList.add("is-visible");
+    clearTimeout(demoTimer);
+    demoTimer = setTimeout(function () {
+      demoToast.classList.remove("is-visible");
+    }, 4500);
+  });
+});
